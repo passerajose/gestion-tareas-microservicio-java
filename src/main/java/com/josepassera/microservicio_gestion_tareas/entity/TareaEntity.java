@@ -46,6 +46,7 @@ public class TareaEntity {
         this.completed = completed;
     }
 
+    // default constructor
     public TareaEntity() {
     }
 

@@ -54,21 +54,13 @@ public class TareaService {
     }
 
     public TareaDto actualizarTareaService(Long id, ActualizarTareaDto dto) {
-        TareaEntity tareaEntity = mapper.toEntity(obtenerTareaPorIdService(id));
+        TareaEntity tareaEntity = repo.findById(id).orElseThrow(() -> new TareaNotFoundException(id));
 
-        // A parte de estas validaciones más complejas ya se hicieron validaciones a partir del record ActualizarTareaDto con @Valid en el controller
-        validarDatos(dto);
+        // Las validaciones necesarias ya se hicieron en el record ActualizarTareaDto con @Valid en el controller
 
-        tareaEntity.setTitle(dto.title());
-        tareaEntity.setDescription(dto.description());
-        tareaEntity.setCreatedAt(dto.createdAt());
-
+        mapper.updateEntityFromDto(dto, tareaEntity); // Se actualizan los campos de tareaEntity en el mapper
         repo.save(tareaEntity);
 
         return mapper.toDto(tareaEntity);
-    }
-
-    private void validarDatos(ActualizarTareaDto dto) {
-
     }
 }

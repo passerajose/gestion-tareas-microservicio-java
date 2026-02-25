@@ -8,7 +8,9 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.net.URI;
 import java.util.List;
 
 @RestController
@@ -36,7 +38,17 @@ public class TareaController {
     @PostMapping({"/tarea"})
     public ResponseEntity<TareaDto> crearTarea(@Valid @RequestBody CrearTareaDto crearTareaDto) {
         TareaDto dto = service.crearTareaService(crearTareaDto);
-        return ResponseEntity.ok(dto);
+
+        // Esto construye la URL completa incluyendo dominio y puerto: http://localhost:8080/tareas/15 al cual el cliente puede acceder para ver la tarea creada, sería el GetMapping de la linea 24
+        URI location = ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(dto.getId())
+                .toUri();
+        // Se devuelve la ubiacion donde fue creada la tarea, el código REST (201 cuando se ha creado correctamente), y el body del objeto dto
+        return ResponseEntity
+                .created(location)
+                .body(dto);
     }
 
     // Actualizar tarea por ID
