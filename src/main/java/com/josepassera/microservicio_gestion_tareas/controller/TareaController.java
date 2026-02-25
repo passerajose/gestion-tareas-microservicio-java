@@ -40,8 +40,13 @@ public class TareaController {
     }
 
     // Actualizar tarea por ID
-    @PutMapping("/tarea/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<TareaDto> actualizarTarea(@PathVariable Long id, @Valid @RequestBody ActualizarTareaDto dto) {
         return ResponseEntity.ok(service.actualizarTareaService(id, dto));
+    }
+
+    @DeleteMapping("/{id}")
+    public void eliminarTarea(@PathVariable Long id) {
+        service.eliminarTareaPorIdService(id);
     }
 }

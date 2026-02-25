@@ -41,15 +41,16 @@ public class TareaService {
         return listaTareasDto;
     }
 
-    public TareaDto obtenerTareaPorIdService(long id) {
+    public TareaDto obtenerTareaPorIdService(Long id) {
         TareaEntity tareaEntity = repo.findById(id).orElseThrow(() -> new TareaNotFoundException(id));  // No se puede directamnete mapper.toDto(repo.findById(id)) porque repo.findById(id) retorna un Optional<TareaEntity> pero mapper .toDto espera un TareaEntity
         return mapper.toDto(tareaEntity);
     }
 
-    public boolean eliminarTareaPorIdService(long id) {
-        obtenerTareaPorIdService(id); // Para verificar que existe la tarea con esa ID
+    public void eliminarTareaPorIdService(Long id) {
+        if (!repo.existsById(id)) {
+            throw new TareaNotFoundException(id);
+        }
         repo.deleteById(id);
-        return true;
     }
 
     public TareaDto actualizarTareaService(Long id, ActualizarTareaDto dto) {
