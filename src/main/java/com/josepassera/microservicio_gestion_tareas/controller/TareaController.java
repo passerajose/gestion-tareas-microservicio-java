@@ -34,10 +34,10 @@ public class TareaController {
         return ResponseEntity.ok(listaDto);
     }
 
-    // Crear una tarea, se pasa el JSON de la tarea
+    // Crear una tarea para un usuario ya existente, se pasa el JSON de la tarea y el id del usuario
     @PostMapping({"/tarea"})
-    public ResponseEntity<TareaDto> crearTarea(@Valid @RequestBody CrearTareaDto crearTareaDto) {
-        TareaDto dto = service.crearTareaService(crearTareaDto);
+    public ResponseEntity<TareaDto> crearTarea(@RequestParam Long user_id, @Valid @RequestBody CrearTareaDto crearTareaDto) {
+        TareaDto dto = service.crearTareaService(user_id, crearTareaDto);
 
         // Esto construye la URL completa incluyendo dominio y puerto: http://localhost:8080/tareas/15 al cual el cliente puede acceder para ver la tarea creada, sería el GetMapping de la linea 24
         URI location = ServletUriComponentsBuilder

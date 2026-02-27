@@ -1,5 +1,6 @@
 package com.josepassera.microservicio_gestion_tareas.dto;
 
+import com.josepassera.microservicio_gestion_tareas.entity.UsuarioEntity;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -15,4 +16,5 @@ public class TareaDto  {
     private String description;
     private boolean completed; // Boolean permite que sea null, boolean no. Para Boolean es .getCompleted, para boolean es .isCompleted
     private LocalDateTime createdAt;
+    private UsuarioEntity usuario;
 }

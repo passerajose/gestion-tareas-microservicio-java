@@ -4,9 +4,12 @@ import com.josepassera.microservicio_gestion_tareas.dto.ActualizarTareaDto;
 import com.josepassera.microservicio_gestion_tareas.dto.CrearTareaDto;
 import com.josepassera.microservicio_gestion_tareas.dto.TareaDto;
 import com.josepassera.microservicio_gestion_tareas.entity.TareaEntity;
+import com.josepassera.microservicio_gestion_tareas.entity.UsuarioEntity;
 import com.josepassera.microservicio_gestion_tareas.exception.TareaNotFoundException;
 import com.josepassera.microservicio_gestion_tareas.mapper.TareaMapper;
 import com.josepassera.microservicio_gestion_tareas.repository.TareaRepository;
+import com.josepassera.microservicio_gestion_tareas.repository.UsuarioRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -20,9 +23,19 @@ public class TareaService {
     private TareaRepository repo;
     @Autowired
     private TareaMapper mapper;
+    @Autowired
+    private UsuarioRepository usuarioRepository;
 
-    public TareaDto crearTareaService(CrearTareaDto crearTareaDto) {
-        TareaEntity tareaEntity = new TareaEntity(crearTareaDto.title(), crearTareaDto.description(), false);
+    @Transactional
+    public TareaDto crearTareaService(Long user_id, CrearTareaDto dto) {
+        UsuarioEntity usuario = usuarioRepository.findById(user_id).orElseThrow(() -> new RuntimeException("El usuario con id "+user_id+" no existe"));
+        TareaEntity tareaEntity = new TareaEntity(dto.title(), dto.description(), false, usuario);
+
+        // Verificar si el usuario de la tarea existe
+//        if (!usuarioRepository.existsById(user_id)) {
+//            throw new RuntimeException("El usuario con id "+user_id+" señalado en la tarea no existe");
+//        }
+
         repo.save(tareaEntity);
         return mapper.toDto(tareaEntity);
     }
@@ -34,7 +47,7 @@ public class TareaService {
 //            listaTareasDto.add(mapper.toDto(listaTareas.get(i)));
 //        }
         // Con for-each
-        System.out.println(listaTareas);
+//        System.out.println(listaTareas);
         for (TareaEntity tareaEntity : listaTareas) {
             listaTareasDto.add(mapper.toDto(tareaEntity));
         }
@@ -53,8 +66,9 @@ public class TareaService {
         repo.deleteById(id);
     }
 
-    public TareaDto actualizarTareaService(Long id, ActualizarTareaDto dto) {
-        TareaEntity tareaEntity = repo.findById(id).orElseThrow(() -> new TareaNotFoundException(id));
+    @Transactional
+    public TareaDto actualizarTareaService(Long tarea_id, ActualizarTareaDto dto) {
+        TareaEntity tareaEntity = repo.findById(tarea_id).orElseThrow(() -> new TareaNotFoundException(tarea_id));
 
         // Las validaciones necesarias ya se hicieron en el record ActualizarTareaDto con @Valid en el controller
 
