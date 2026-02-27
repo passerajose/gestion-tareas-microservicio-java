@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -56,10 +57,18 @@ public class UsuarioController {
 
     // Crear usuario
     @PostMapping
-    public ResponseEntity<UsuarioDto> crearUsuario (@Valid @RequestBody CrearUsuarioDto dto) {
+    @ResponseStatus(HttpStatus.CREATED) // para no usar ResponseEntity.ok() // también muy utilizado en excepciones
+    public UsuarioDto crearUsuario (@Valid @RequestBody CrearUsuarioDto dto) {
         UsuarioDto usuarioDto = usuarioService.crearUsuarioService(dto);
-        return ResponseEntity.ok(usuarioDto);
+        return usuarioDto;
     }
+
+    // Crear usuario ---- otra forma con ResponseEntity para retornar status http
+//    @PostMapping
+//    public ResponseEntity<UsuarioDto> crearUsuario2 (@Valid @RequestBody CrearUsuarioDto dto) {
+//        UsuarioDto usuarioDto = usuarioService.crearUsuarioService(dto);
+//        return ResponseEntity.ok(usuarioDto);
+//    }
 
     // Actualizar un usuario por su id
     @PutMapping("/{user_id}")

@@ -6,6 +6,7 @@ import com.josepassera.microservicio_gestion_tareas.dto.TareaDto;
 import com.josepassera.microservicio_gestion_tareas.entity.TareaEntity;
 import com.josepassera.microservicio_gestion_tareas.entity.UsuarioEntity;
 import com.josepassera.microservicio_gestion_tareas.exception.TareaNotFoundException;
+import com.josepassera.microservicio_gestion_tareas.exception.UsuarioNotFoundException;
 import com.josepassera.microservicio_gestion_tareas.mapper.TareaMapper;
 import com.josepassera.microservicio_gestion_tareas.repository.TareaRepository;
 import com.josepassera.microservicio_gestion_tareas.repository.UsuarioRepository;
@@ -28,7 +29,7 @@ public class TareaService {
 
     @Transactional
     public TareaDto crearTareaService(Long user_id, CrearTareaDto dto) {
-        UsuarioEntity usuario = usuarioRepository.findById(user_id).orElseThrow(() -> new RuntimeException("El usuario con id "+user_id+" no existe"));
+        UsuarioEntity usuario = usuarioRepository.findById(user_id).orElseThrow(() -> new UsuarioNotFoundException(user_id));
         TareaEntity tareaEntity = new TareaEntity(dto.title(), dto.description(), false, usuario);
 
         // Verificar si el usuario de la tarea existe

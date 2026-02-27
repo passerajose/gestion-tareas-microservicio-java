@@ -2,10 +2,12 @@ package com.josepassera.microservicio_gestion_tareas.entity;
 
 import com.josepassera.microservicio_gestion_tareas.entity.TareaEntity;
 import jakarta.persistence.*;
+import lombok.NoArgsConstructor;
 
 import java.util.List;
 
 @Entity
+@NoArgsConstructor // añade constructo vacío
 public class UsuarioEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) // id se auto-incrementa el meter el registro en la BD
@@ -26,10 +28,6 @@ public class UsuarioEntity {
         this.nombre = nombre;
         this.activo = activo;
         this.tareas = tareas;
-    }
-
-    // default
-    public UsuarioEntity() {
     }
 
     // getters y setters

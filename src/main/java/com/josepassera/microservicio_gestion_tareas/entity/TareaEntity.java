@@ -2,6 +2,7 @@ package com.josepassera.microservicio_gestion_tareas.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
@@ -16,6 +17,7 @@ Task {
 */
 
 @Entity
+@NoArgsConstructor // añade constructor vacío
 public class TareaEntity {
 
     @Id // Esto sólo dice que es la PK -- no hace que se incremente solo
@@ -57,10 +59,6 @@ public class TareaEntity {
         this.title = title;
         this.description = description;
         this.completed = completed;
-    }
-
-    // default constructor
-    public TareaEntity() {
     }
 
     public long getId() {
