@@ -4,6 +4,7 @@ import com.josepassera.microservicio_gestion_tareas.dto.ActualizarTareaDto;
 import com.josepassera.microservicio_gestion_tareas.dto.CrearTareaDto;
 import com.josepassera.microservicio_gestion_tareas.dto.TareaDto;
 import com.josepassera.microservicio_gestion_tareas.entity.TareaEntity;
+import com.josepassera.microservicio_gestion_tareas.entity.UsuarioEntity;
 import com.josepassera.microservicio_gestion_tareas.mapper.TareaMapper;
 import com.josepassera.microservicio_gestion_tareas.repository.TareaRepository;
 import org.junit.jupiter.api.Test;
@@ -36,16 +37,18 @@ public class TareaServiceTest {
     @Test
     public void crearTareaService() {
         // Arrange - preparar datos
+        UsuarioEntity usuario = new UsuarioEntity("nombre", true, null);
+        usuario.setId(1L);
         CrearTareaDto crearTareaDto = new CrearTareaDto("titulo", "descripcion");
-        TareaEntity tareaGuardada = new TareaEntity("titulo", "descripcion", false);
+        TareaEntity tareaGuardada = new TareaEntity("titulo", "descripcion", false, usuario);
         tareaGuardada.setId(1L);
-        TareaDto tareaDto = new TareaDto(1L, "titulo", "descripcion", false, LocalDateTime.now());
+        TareaDto tareaDto = new TareaDto(1L, "titulo", "descripcion", false, LocalDateTime.now(), usuario);
 
         when(repository.save(any(TareaEntity.class))).thenReturn(tareaGuardada);
         when(mapper.toDto(any(TareaEntity.class))).thenReturn(tareaDto);
 
         // Act - ejecución
-        TareaDto resultado = service.crearTareaService(crearTareaDto);
+        TareaDto resultado = service.crearTareaService(1L, crearTareaDto);
 
         // Assert - verificar datos
         assertNotNull(resultado);
@@ -57,12 +60,14 @@ public class TareaServiceTest {
     @Test
     public void actualizarTareaPorIdService() {
         // Arrange - prepearar datos
+        UsuarioEntity usuario = new UsuarioEntity("nombre", true, null);
+        usuario.setId(1L);
         ActualizarTareaDto nuevaDto = new ActualizarTareaDto("neuvaDto", "descripcionDto", LocalDateTime.now());
-        TareaEntity existente = new TareaEntity("existente", "descripcion", false);
+        TareaEntity existente = new TareaEntity("existente", "descripcion", false, usuario);
         existente.setId(1L);
 
-        TareaDto dtoExistente = new TareaDto(1L, "old", "oldDesc", false, LocalDateTime.now());
-        TareaDto dtoFinal = new TareaDto(1L, "nuevo", "desc", false, LocalDateTime.now());
+        TareaDto dtoExistente = new TareaDto(1L, "old", "oldDesc", false, LocalDateTime.now(), usuario);
+        TareaDto dtoFinal = new TareaDto(1L, "nuevo", "desc", false, LocalDateTime.now(), usuario);
 
         // se debe seguir también las conversiones entre dtos y entities que se hacen en el método real. Tres veces se hacen conversiones en este caso
         when(repository.findById(1L)).thenReturn(Optional.of(existente));
